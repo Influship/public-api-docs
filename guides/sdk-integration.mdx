@@ -7,22 +7,18 @@ description: 'How to integrate Influship API with popular programming languages 
 
 Learn how to integrate the Influship API with your favorite programming languages and frameworks.
 
-<Warning>
-**Official SDKs Coming Soon** - The SDK packages referenced in this guide (`@influship/api-client`, `influship-api`) are currently in development and not yet published. For now, please use the code examples from the [Examples](/examples) section, which show how to integrate directly with the REST API.
-</Warning>
-
 ## JavaScript/Node.js
 
 ### Installation
 
 ```bash
-npm install @influship/api-client
+npm install influship
 ```
 
 ### Basic Usage
 
 ```javascript
-import { InflushipClient } from '@influship/api-client';
+import { InflushipClient } from 'influship';
 
 const client = new InflushipClient({
   apiKey: process.env.INFLUSHIP_API_KEY,
@@ -195,7 +191,7 @@ client.webhooks.subscribe('creator.updated', (event) => {
 ### React
 
 ```jsx
-import { useInfluship } from '@influship/react-hooks';
+import { useInfluship } from 'influship/react';
 
 function CreatorSearch() {
   const { search, loading, error } = useInfluship();
@@ -217,7 +213,7 @@ function CreatorSearch() {
 
 ```javascript
 // pages/api/search-creators.js
-import { InflushipClient } from '@influship/api-client';
+import { InflushipClient } from 'influship';
 
 export default async function handler(req, res) {
   const client = new InflushipClient({

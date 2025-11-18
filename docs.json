@@ -36,16 +36,6 @@
               "guides/sdk-integration",
               "guides/webhooks"
             ]
-          },
-          {
-            "group": "Advanced Topics",
-            "pages": [
-              "guides/advanced-analytics",
-              "guides/data-science",
-              "guides/enterprise",
-              "guides/performance",
-              "guides/security"
-            ]
           }
         ]
       },
@@ -91,7 +81,7 @@
     "global": {
       "anchors": [
         {
-          "anchor": "API Status",
+          "anchor": "API Status (Coming Soon)",
           "href": "https://status.influship.com",
           "icon": "chart-line"
         },

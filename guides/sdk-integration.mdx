@@ -12,13 +12,13 @@ Learn how to integrate the Influship API with your favorite programming language
 ### Installation
 
 ```bash
-npm install @influship/api-client
+npm install influship
 ```
 
 ### Basic Usage
 
 ```javascript
-import { InflushipClient } from '@influship/api-client';
+import { InflushipClient } from 'influship';
 
 const client = new InflushipClient({
   apiKey: process.env.INFLUSHIP_API_KEY,
@@ -191,7 +191,7 @@ client.webhooks.subscribe('creator.updated', (event) => {
 ### React
 
 ```jsx
-import { useInfluship } from '@influship/react-hooks';
+import { useInfluship } from 'influship/react';
 
 function CreatorSearch() {
   const { search, loading, error } = useInfluship();
@@ -213,7 +213,7 @@ function CreatorSearch() {
 
 ```javascript
 // pages/api/search-creators.js
-import { InflushipClient } from '@influship/api-client';
+import { InflushipClient } from 'influship';
 
 export default async function handler(req, res) {
   const client = new InflushipClient({

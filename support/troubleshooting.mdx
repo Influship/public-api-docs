@@ -11,7 +11,7 @@ Common issues and how to resolve them when using the Influship API.
 
 <Steps>
 <Step title="Check API Status">
-  Visit [status.influship.com](https://status.influship.com) to verify service availability.
+  Visit [status.influship.com](https://status.influship.com) to verify service availability (coming soon).
 </Step>
 
 <Step title="Verify API Key">
@@ -24,8 +24,8 @@ Common issues and how to resolve them when using the Influship API.
 
 <Step title="Check Rate Limits">
   Review response headers for rate limit information:
-  - `X-RateLimit-Remaining`: Requests left in current window
-  - `X-RateLimit-Reset`: When limits reset (Unix timestamp)
+  - `RateLimit-Remaining`: Requests left in current window
+  - `RateLimit-Reset`: When limits reset (Unix timestamp)
 </Step>
 </Steps>
 
@@ -83,7 +83,7 @@ Common issues and how to resolve them when using the Influship API.
 **Solutions**:
 
 - Wait for the rate limit to reset
-- Check `X-RateLimit-Reset` header
+- Check `RateLimit-Reset` header
 - Implement exponential backoff
 - Consider upgrading your plan
 
@@ -95,7 +95,7 @@ Common issues and how to resolve them when using the Influship API.
 
 **Solutions**:
 
-- Check [status.influship.com](https://status.influship.com)
+- Check [status.influship.com](https://status.influship.com) (coming soon)
 - Wait a few minutes and retry
 - Contact support if the issue persists
 

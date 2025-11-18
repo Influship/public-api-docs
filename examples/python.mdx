@@ -145,7 +145,10 @@ async def search_fitness_influencers():
         
         print(f"Found {len(results['items'])} creators")
         for creator in results['items']:
-            print(f"{creator['name']} (@{creator['username']}) - {creator['follower_count']} followers")
+            profile = creator.get('profiles', [{}])[0] if creator.get('profiles') else {}
+            username = profile.get('username', 'N/A')
+            followers = profile.get('follower_count', 0)
+            print(f"{creator['name']} (@{username}) - {followers} followers")
         
         return results
     except Exception as e:
@@ -164,12 +167,14 @@ async def get_creator_details(creator_id: str):
     try:
         response = await client.get_creators([creator_id], mode="detailed")
         creator = response['creators'][0]
-        
+        profile = creator.get('profiles', [{}])[0] if creator.get('profiles') else {}
+
         print("Creator Details:")
         print(f"Name: {creator['name']}")
-        print(f"Username: {creator['username']}")
-        print(f"Followers: {creator['follower_count']:,}")
-        print(f"Engagement Rate: {creator['engagement_rate']:.2%}")
+        if profile:
+            print(f"Username: {profile.get('username', 'N/A')}")
+            print(f"Followers: {profile.get('follower_count', 0):,}")
+            print(f"Engagement Rate: {profile.get('engagement_rate', 0):.2f}%")
         print(f"Bio: {creator.get('bio', 'N/A')}")
         
         if creator.get('contact', {}).get('email'):
@@ -196,7 +201,7 @@ async def analyze_post(post_url: str):
         print("Post Analysis:")
         print(f"Likes: {analysis['likes']:,}")
         print(f"Comments: {analysis['comments']:,}")
-        print(f"Engagement Rate: {analysis['engagement_rate']:.2%}")
+        print(f"Engagement Rate: {analysis['engagement_rate']:.2f}%")
         
         if analysis.get('content_analysis'):
             content = analysis['content_analysis']
@@ -350,14 +355,18 @@ async def find_and_analyze_creators():
             return
         
         # Step 3: Sort by engagement rate
-        creators.sort(key=lambda x: x['engagement_rate'], reverse=True)
+        creators.sort(key=lambda x: x.get('profiles', [{}])[0].get('engagement_rate', 0) if x.get('profiles') else 0, reverse=True)
         
         # Step 4: Display results
         print("\n🏆 Top Creators by Engagement:")
         for i, creator in enumerate(creators, 1):
-            print(f"{i}. {creator['name']} (@{creator['username']})")
-            print(f"   Followers: {creator['follower_count']:,}")
-            print(f"   Engagement: {creator['engagement_rate']:.2%}")
+            profile = creator.get('profiles', [{}])[0] if creator.get('profiles') else {}
+            username = profile.get('username', 'N/A')
+            followers = profile.get('follower_count', 0)
+            engagement = profile.get('engagement_rate', 0)
+            print(f"{i}. {creator['name']} (@{username})")
+            print(f"   Followers: {followers:,}")
+            print(f"   Engagement: {engagement:.2f}%")
             print(f"   Bio: {creator.get('bio', 'N/A')}")
             print()
         
@@ -447,4 +456,3 @@ print(health)
 - [JavaScript Examples](/examples/javascript) - Node.js and browser examples
 - [cURL Examples](/examples/curl) - Command-line examples
 - [Authentication Guide](/guides/authentication) - API key setup and security
-- [Error Handling Guide](/guides/error-handling) - Comprehensive error handling
